@@ -2,10 +2,12 @@ console.log("Hi guys")
 const express = require('express');
 const mongoose = require('mongoose');
 const app = express();
+const userRouter = require('./Routes/userRoute');
+
 //middleware
-app.use("/",(req,res, next)=>{
-    res.send("it is working");
-})  
+app.use(express.json());
+app.use("/users",userRouter);
+
 mongoose.connect("mongodb+srv://admin:ZN3XTjgY.-U6dAP@cluster0.zhkgyxr.mongodb.net/")
 .then(()=>{console.log("connected to database")})
 .then(()=>{
