@@ -4,7 +4,7 @@ import axios from 'axios';
 import User from '../User/User';
 
 
-const url = "http://Localhost:5000/users";
+const url = "http://localhost:5000/users";
 
 const fetchhandler = async () => {
   return await axios.get(url).then((res) => res.data);

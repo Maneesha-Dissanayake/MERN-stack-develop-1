@@ -19,7 +19,7 @@ function nav() {
           <Link to="/AddUser" className="hover:text-indigo-400 transition">
             add user
           </Link>
-          <Link to="/Users" className="hover:text-indigo-400 transition">
+          <Link to="/userdetails" className="hover:text-indigo-400 transition">
             user details
           </Link>
         </div>
