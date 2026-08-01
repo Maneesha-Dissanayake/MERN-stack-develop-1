@@ -5,7 +5,8 @@
   import AddUser from "./Componenets/AddUsers/AddUser";
   import Users from "./Componenets/UserDetails/Users";
   import Updateuser from "./Componenets/Updateuser/Updateuser";
-import Register from './Componenets/Register/Register';
+  import Register from './Componenets/Register/Register';
+  import Login from './Componenets/Login/Login';
 
   function App() {                                       //Typig Js code in React is similar to typing in JavaScript, but with some differences. In React, we use JSX (JavaScript XML) to define the structure of our components. JSX allows us to write HTML-like syntax within our JavaScript code, making it easier to create and manage UI components.
     return (                                //typing Html code in React is done using JSX, which allows us to write HTML-like syntax within our JavaScript code. This makes it easier to create and manage UI components. In the return statement of a React component, we can include HTML elements, such as divs, headings, paragraphs, and more, to define the structure of our component's output.
@@ -17,7 +18,7 @@ import Register from './Componenets/Register/Register';
             <Route path="/adduser" element={<AddUser />} />
             <Route path="/userdetails" element={<Users />} />
             <Route path="/updateuser/:id" element={<Updateuser />} />
-            <Route path="/get-started" element={<div>Get Started Page</div>} />
+            <Route path="/login" element={<Login />} />
             <Route path="/regi" element={<Register />} />
 
 

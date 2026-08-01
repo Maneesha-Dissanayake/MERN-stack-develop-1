@@ -26,7 +26,7 @@ function nav() {
 
         {/* CTA Button */}
         <div className="hidden md:block space-x-4">
-          <Link to="/get-started" className="bg-indigo-600 hover:bg-indigo-500 px-4 py-2 rounded-lg font-semibold transition">
+          <Link to="/login" className="bg-indigo-600 hover:bg-indigo-500 px-4 py-2 rounded-lg font-semibold transition">
             Get Started
           </Link>
           <Link to="/regi" className="bg-red-600 hover:bg-red-500 px-4 py-2 rounded-lg font-semibold transition">

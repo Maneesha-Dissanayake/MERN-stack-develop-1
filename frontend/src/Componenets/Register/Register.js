@@ -21,7 +21,7 @@
         // Handle form submission logic here
         sendRequest().then(() => {
           alert("User registered successfully!");
-          history("/get-started");
+          history("/login");
         }).catch((err) => {
           console.error("Error registering user:", err);
           alert("Failed to register user. Please try again.");
