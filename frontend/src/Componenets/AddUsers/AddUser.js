@@ -11,25 +11,29 @@ function AddUser() {
     age: "",
     adress: "",
   });
+
   const handleChange = (e) => {
     setInput((prevState) => ({ 
       ...prevState, 
       [e.target.name]: e.target.value 
     }));
   };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     console.log(inputs);
     sendRequest().then(() => history("/userdetails"))
-    };
+  };
+
     const sendRequest = async () => {
       await axios.post("http://localhost:5000/users", {
         name: String(inputs.name),
         email: String(inputs.email),
         age: Number(inputs.age),
         adress: String(inputs.adress),
+
       }).then(res => res.data);
-    }
+    };
 
   return (
     <div>

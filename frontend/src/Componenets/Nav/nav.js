@@ -17,17 +17,20 @@ function nav() {
             Home
           </Link>
           <Link to="/AddUser" className="hover:text-indigo-400 transition">
-            add user
+            Add User
           </Link>
           <Link to="/userdetails" className="hover:text-indigo-400 transition">
-            user details
+            User Details
           </Link>
         </div>
 
         {/* CTA Button */}
-        <div className="hidden md:block">
+        <div className="hidden md:block space-x-4">
           <Link to="/get-started" className="bg-indigo-600 hover:bg-indigo-500 px-4 py-2 rounded-lg font-semibold transition">
             Get Started
+          </Link>
+          <Link to="/regi" className="bg-red-600 hover:bg-red-500 px-4 py-2 rounded-lg font-semibold transition">
+            Register
           </Link>
         </div>
 
