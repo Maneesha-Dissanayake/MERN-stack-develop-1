@@ -20,31 +20,52 @@ function Pdfview(props) {
   }
 
   return (
-    <div>
-        {props.pdfFile ? (
-          <Document file={props.pdfFile} onLoadSuccess={onDocumentLoadSuccess}>
+    <div className="min-h-screen bg-gray-100 flex flex-col items-center py-8">
 
-            {Array.apply(null,Array(numPages))
-            .map((x,i) => i+1)
-            .map((page) => {
-                return (
-                    <Page
-                    pageNumber={page}
-                    renderTextLayer={false}
-                    renderAnnotationLayer={false}
-                    />
-                );
-            })}
+  <div className="bg-white shadow-xl rounded-xl p-6">
 
-            <Page pageNumber={pageNumber} />
-          </Document>
-        ) : (
-          <p>No PDF file to display</p>
-        )}
-      <p>
-        Page {pageNumber} of {numPages}
-      </p>
-    </div>
+    {props.pdfFile ? (
+      <Document
+        file={props.pdfFile}
+        onLoadSuccess={onDocumentLoadSuccess}
+      >
+        <Page
+          pageNumber={pageNumber}
+          renderTextLayer={false}
+          renderAnnotationLayer={false}
+        />
+      </Document>
+    ) : (
+      <p className="text-red-500">No PDF file to display</p>
+    )}
+
+  </div>
+
+  <div className="flex items-center gap-4 mt-6">
+
+    <button
+      disabled={pageNumber <= 1}
+      onClick={() => setPageNumber(pageNumber - 1)}
+      className="bg-blue-600 text-white px-4 py-2 rounded disabled:bg-gray-400"
+    >
+      Previous
+    </button>
+
+    <p className="font-semibold">
+      Page {pageNumber} of {numPages}
+    </p>
+
+    <button
+      disabled={pageNumber >= numPages}
+      onClick={() => setPageNumber(pageNumber + 1)}
+      className="bg-blue-600 text-white px-4 py-2 rounded disabled:bg-gray-400"
+    >
+      Next
+    </button>
+
+  </div>
+
+</div>
   )
 }
 

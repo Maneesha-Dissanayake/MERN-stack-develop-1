@@ -17,6 +17,10 @@ const regiSchema = new mongoose.Schema({
     phone:{
         type:Number,
         required:true //validate
-    }
+    },
+    age:{
+        type:Number,
+        required:true //validate    
+}
 });
 module.exports = mongoose.model("Register", regiSchema);

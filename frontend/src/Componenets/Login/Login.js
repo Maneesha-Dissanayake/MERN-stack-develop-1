@@ -20,12 +20,19 @@ function Login() {
         try{
             const response = await sendRequest();
             if (response.status === "ok") {
-                 alert("Login successful!");
-                    history("/userdetails");
-            } else {
+
+            localStorage.setItem(
+            "loggedUser",
+            JSON.stringify(response.user)
+            );
+
+            alert("Login successful!");
+
+            history("/mainhome");
+            }else {
                 alert("Login failed. Please check your credentials.");
             }
-        } catch (error) {
+        }catch (error) {
             alert("error"+error.message);
         }
       };

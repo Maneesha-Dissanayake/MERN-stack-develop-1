@@ -41,42 +41,85 @@ function Users() {
 
 
   return (
-    <div>
-        <Nav/>
-      <h1 className='text-3xl font-bold underline'>User Details Display page</h1>
-      <br></br>
+  <div className="min-h-screen bg-gray-100">
+    <Nav />
 
-      <div className="flex gap-2 mb-6 max-w-md">
-        
-      <input 
-      onChange={(e) => setSearchQuery(e.target.value)} 
-      type='text'
-      name='search' 
-      placeholder="Search users..." />
-      <button 
-          onClick={handleSearch} 
-          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition">
-          Search
-        </button>
+    <div className="max-w-6xl mx-auto py-10 px-6">
+
+      {/* Title */}
+      <div className="text-center mb-10">
+        <h1 className="text-5xl font-bold text-blue-700">
+          User Details
+        </h1>
+        <p className="text-gray-500 mt-2">
+          View, Search and Print Registered Users
+        </p>
       </div>
-      {noResults ? (
-        <div>
-          <p className="text-red-500 font-semibold">No results found.</p>
 
-          
+      {/* Search Card */}
+      <div className="bg-white shadow-xl rounded-2xl p-6 mb-8">
+
+        <div className="flex flex-col md:flex-row gap-4 justify-center items-center">
+
+          <input
+            onChange={(e) => setSearchQuery(e.target.value)}
+            type="text"
+            name="search"
+            placeholder="🔍 Search users..."
+            className="w-full md:w-96 border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+
+          <button
+            onClick={handleSearch}
+            className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold shadow-md transition duration-300"
+          >
+            Search
+          </button>
+
         </div>
 
-      ):(
-      <div ref={ComponentsRef}>
-        {users && users.map((user, i) => (
-          <div key={i}>
-            <User user = {user}/>
-          </div>
-        ))}
       </div>
-      )}
-      <button onClick={handleprint} className="bg-blue-500 text-white px-3 py-1 rounded">Print</button>
+
+      {/* User List */}
+      <div className="bg-white shadow-xl rounded-2xl p-6">
+
+        {noResults ? (
+          <div className="text-center py-10">
+            <p className="text-red-500 text-xl font-semibold">
+              No results found
+            </p>
+          </div>
+        ) : (
+          <div
+            ref={ComponentsRef}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            {users &&
+              users.map((user, i) => (
+                <div
+                  key={i}
+                  className="bg-gray-50 rounded-xl shadow-md hover:shadow-xl transition duration-300 p-4"
+                >
+                  <User user={user} />
+                </div>
+              ))}
+          </div>
+        )}
+
+      </div>
+
+      {/* Print Button */}
+      <div className="flex justify-center mt-8">
+        <button
+          onClick={handleprint}
+          className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg shadow-lg font-semibold transition duration-300"
+        >
+          🖨 Print Users
+        </button>
+      </div>
+
     </div>
-  )
+  </div>
+);
 }
 export default Users;

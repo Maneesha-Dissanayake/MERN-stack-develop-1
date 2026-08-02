@@ -11,6 +11,7 @@
         email:"",
         password:"",
         phone:"",
+        age:""
       });
       const handleinputchange = (e) => {
         const {name,value} = e.target;
@@ -34,6 +35,7 @@
           email: String(User.email),
           password: String(User.password),
           phone: String(User.phone),
+          age: Number(User.age)
         }).then(res => res.data);
       };
 
@@ -94,6 +96,21 @@
                   required
                 />
               </div>
+              {/* Age */}
+              <div>
+                <label className="block text-gray-700 font-medium mb-2">
+                  Age
+                </label>
+                <input
+                  type="Number"
+                  name="age"
+                  value={User.age}
+                  onChange={handleinputchange}
+                  placeholder="Enter your age"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                  required
+                />                
+              </div>  
 
               {/* Address */}
               <div>

@@ -25,13 +25,14 @@ mongoose.connect("mongodb+srv://admin:ZN3XTjgY.-U6dAP@cluster0.zhkgyxr.mongodb.n
 require("./Model/Register");
 const User = mongoose.model("Register");
 app.post("/register",async(req,res)=>{
-    const {name,email,password,phone} = req.body;
+    const {name,email,password,phone,age} = req.body;
     try{
         await User.create({
             name,
             email,
             password,
-            phone
+            phone,
+            age
         });
         res.send({status:"ok"});
     }catch(err){
@@ -48,7 +49,7 @@ app.post("/login",async(req,res)=>{
             return res.json({ status: 'error', error: 'User not found' });
         }
         if (user.password == password) {
-            return res.json({ status: 'ok', user: true });
+            return res.json({ status: 'ok', user: user });
         }else{
             return res.json({ status: 'error', error: 'Invalid password' });
         }
