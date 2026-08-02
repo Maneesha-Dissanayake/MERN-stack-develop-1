@@ -17,8 +17,7 @@ mongoose.connect()
     app.listen(5000);
     })
 .catch((err)=>{console.log(err)});
-//pass = 8fFqUxksK4uEIsJ0
-//pass=ZN3XTjgY.-U6dAP
+
 
 //call register Model......................................
 
