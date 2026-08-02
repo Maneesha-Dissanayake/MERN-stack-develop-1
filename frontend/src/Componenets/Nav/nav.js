@@ -22,6 +22,9 @@ function nav() {
           <Link to="/userdetails" className="hover:text-indigo-400 transition">
             User Details
           </Link>
+          <Link to ="/contact" className="hover:text-indigo-400 transition">
+            Contact
+          </Link>
         </div>
 
         {/* CTA Button */}
