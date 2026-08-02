@@ -11,7 +11,7 @@ app.use(cors());
 app.use("/users",userRouter);
 app.use("/files", express.static("file"));
 
-mongoose.connect("mongodb+srv://admin:ZN3XTjgY.-U6dAP@cluster0.zhkgyxr.mongodb.net/")
+mongoose.connect()
 .then(()=>{console.log("connected to database")})
 .then(()=>{
     app.listen(5000);
